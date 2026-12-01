@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Gestion de Stock</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#10b981",
+                      "secondary": "#545f73",
+                      "tertiary-fixed": "#d8e2ff",
+                      "surface-dim": "#cbdbf5",
+                      "on-primary-fixed": "#002113",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-primary": "#4edea3",
+                      "primary": "#006c49",
+                      "tertiary-fixed-dim": "#adc6ff",
+                      "on-surface": "#0b1c30",
+                      "surface-container-high": "#dce9ff",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#111c2d",
+                      "on-primary-fixed-variant": "#005236",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "tertiary-container": "#71a1ff",
+                      "surface-container": "#e5eeff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-background": "#0b1c30",
+                      "error": "#ba1a1a",
+                      "tertiary": "#005ac2",
+                      "surface-bright": "#f8f9ff",
+                      "on-secondary-fixed-variant": "#3c475a",
+                      "surface": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "on-surface-variant": "#3c4a42",
+                      "background": "#f8f9ff",
+                      "on-tertiary-container": "#00367a",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#006c49",
+                      "secondary-container": "#d5e0f8",
+                      "on-tertiary-fixed-variant": "#004395",
+                      "on-tertiary-fixed": "#001a42",
+                      "secondary-fixed-dim": "#bcc7de",
+                      "primary-fixed": "#6ffbbe",
+                      "on-secondary-container": "#586377",
+                      "on-primary-container": "#00422b",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#eff4ff",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#d8e3fb",
+                      "outline": "#6c7a71",
+                      "primary-fixed-dim": "#4edea3",
+                      "surface-variant": "#d3e4fe",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#bbcabf"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "base": "4px",
+                      "lg": "24px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "touch-target-min": "44px",
+                      "tablet-margin": "20px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "mono-md": ["monospace"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "title-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "title-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "mono-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-tablet-margin h-touch-target-min">
+<!-- Brand -->
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">
+                DÔCTÔLI
+            </div>
+<!-- Navigation Links (Web only) -->
+<nav class="hidden md:flex space-x-lg h-full">
+<a class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/10 transition-colors flex items-center px-md" href="#">Commandes</a>
+<!-- Active Item: Catalogue (closest match for Gestion de Stock/Inventory) -->
+<a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary dark:border-inverse-primary pb-1 flex items-center px-md h-full" href="#">Catalogue</a>
+<a class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/10 transition-colors flex items-center px-md" href="#">Patients</a>
+<a class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/10 transition-colors flex items-center px-md" href="#">Statistiques</a>
+</nav>
+<!-- Trailing Actions & Search -->
+<div class="flex items-center space-x-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 transform -translate-y-1/2 text-secondary">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm font-body-sm focus:ring-2 focus:ring-primary focus:border-primary w-64 h-touch-target-min" placeholder="Rechercher (F3)" type="text"/>
+</div>
+<button aria-label="Notifications" class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center text-secondary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="Settings" class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center text-secondary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="Pharmacist Profile" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a pharmacist wearing a clean white coat in a modern clinical setting. Bright, sterile lighting emphasizing hygiene and expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv7Uy3NVb1ywdWEgyF0wyVPsKV_O_6mTen4hHyu8AtDr4pqcJWXB1XZpBfuN_50HyRxlSWsVli6dK8QA3OaLsTC59hnsGbv-SOZczi7I2zoH6RRXuNciPajhW3QYIbsbxg2_iqyptss2Ol9PPqoSvb_2JQK4CbfseYsE9km5Eshv3QKGP1J-9Zv9bNk1GJaCKB0bM4MekmjQPkP4dOWg6gfNWdskCcGv6U4lDHv0jHu7Uzm3joePBm"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Sidebar Navigation / Categories (Hidden on mobile) -->
+<aside class="hidden md:flex flex-col w-64 bg-surface-container border-r border-outline-variant h-full p-md shrink-0">
+<h2 class="text-title-md font-title-md text-on-surface mb-lg">Catégories</h2>
+<nav class="space-y-sm flex-1">
+<a class="flex items-center space-x-3 px-3 py-2 bg-primary-container text-on-primary-container rounded-xl text-body-md font-medium transition-all hover:brightness-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">category</span>
+<span>Tous les produits</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant rounded-xl text-body-md font-medium transition-all" href="#">
+<span class="material-symbols-outlined">medication</span>
+<span>Antibiotiques</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant rounded-xl text-body-md font-medium transition-all" href="#">
+<span class="material-symbols-outlined">pill</span>
+<span>Analgésiques</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant rounded-xl text-body-md font-medium transition-all" href="#">
+<span class="material-symbols-outlined">healing</span>
+<span>Vitamines</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant rounded-xl text-body-md font-medium transition-all" href="#">
+<span class="material-symbols-outlined">vaccines</span>
+<span>Vaccins</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant rounded-xl text-body-md font-medium transition-all mt-md text-error" href="#">
+<span class="material-symbols-outlined text-error">warning</span>
+<span>Rupture de stock</span>
+</a>
+</nav>
+</aside>
+<!-- Main Canvas -->
+<div class="flex-1 overflow-auto p-tablet-margin bg-background">
+<!-- Page Header & Actions -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-lg gap-4">
+<div>
+<h1 class="text-headline-sm font-headline-sm text-on-surface">Gestion de Stock</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Aperçu général de l'inventaire de la pharmacie</p>
+</div>
+<div class="flex space-x-sm">
+<button class="h-touch-target-min px-lg bg-surface-container-lowest border border-outline text-on-surface rounded-lg text-body-sm font-medium hover:bg-surface-container-low transition-colors flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">inventory</span>
+                        Inventaire complet
+                    </button>
+<button class="h-touch-target-min px-lg bg-primary text-on-primary rounded-lg text-body-sm font-medium hover:bg-on-primary-fixed-variant transition-colors flex items-center shadow-sm">
+<span class="material-symbols-outlined mr-2 text-sm">add</span>
+                        Ajouter un produit
+                    </button>
+</div>
+</div>
+<!-- Inventory Table Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-4 p-md bg-surface border-b border-outline-variant text-label-md font-label-md text-secondary uppercase tracking-wider">
+<div class="col-span-4">Produit &amp; Dosage</div>
+<div class="col-span-2">Code CIP</div>
+<div class="col-span-3">Niveau de Stock</div>
+<div class="col-span-1 text-right">Prix (HT)</div>
+<div class="col-span-2 text-right">Actions</div>
+</div>
+<!-- Table Body -->
+<div class="flex-col min-w-full">
+<!-- Row 1: Normal Stock -->
+<div class="grid grid-cols-12 gap-4 p-md border-b border-outline-variant items-center hover:bg-surface-bright transition-colors group">
+<div class="col-span-4 flex items-center">
+<div class="w-1 h-10 bg-transparent group-hover:bg-primary-container rounded-r-full absolute left-0 transition-colors"></div>
+<div class="ml-2">
+<p class="text-title-md font-title-md text-on-surface">Doliprane</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">1000 mg - Comprimés</p>
+</div>
+</div>
+<div class="col-span-2 text-mono-md font-mono-md text-secondary">
+                            3400938450123
+                        </div>
+<div class="col-span-3">
+<div class="flex justify-between text-body-sm font-body-sm mb-1">
+<span class="text-on-surface-variant">450 / 500 unités</span>
+<span class="text-primary-container font-medium">90%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5">
+<div class="bg-primary-container h-1.5 rounded-full" style="width: 90%"></div>
+</div>
+<p class="text-label-sm font-label-sm text-secondary mt-1">Dernier réassort: 12/10/2023</p>
+</div>
+<div class="col-span-1 text-right text-title-md font-title-md text-on-surface">
+                            2,10 €
+                        </div>
+<div class="col-span-2 flex justify-end space-x-2">
+<button class="p-2 text-secondary hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors" title="Ajuster le stock">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="px-3 py-1.5 border border-primary text-primary rounded-lg text-label-md font-label-md hover:bg-surface-container-low transition-colors">
+                                Commander
+                            </button>
+</div>
+</div>
+<!-- Row 2: Low Stock (Warning) -->
+<div class="grid grid-cols-12 gap-4 p-md border-b border-outline-variant items-center hover:bg-surface-bright transition-colors bg-error-container/10 border-l-4 border-l-error">
+<div class="col-span-4 flex items-center">
+<div class="ml-1">
+<p class="text-title-md font-title-md text-error font-bold flex items-center">
+                                    Amoxicilline
+                                    <span class="px-2 py-0.5 ml-2 bg-error-container text-on-error-container rounded-full text-label-sm font-label-sm uppercase">Critique</span>
+</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">500 mg - Gélules</p>
+</div>
+</div>
+<div class="col-span-2 text-mono-md font-mono-md text-secondary">
+                            3400931234567
+                        </div>
+<div class="col-span-3">
+<div class="flex justify-between text-body-sm font-body-sm mb-1">
+<span class="text-error font-medium">12 / 100 unités</span>
+<span class="text-error font-medium">12%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5">
+<div class="bg-error h-1.5 rounded-full" style="width: 12%"></div>
+</div>
+<p class="text-label-sm font-label-sm text-secondary mt-1">Dernier réassort: 01/09/2023</p>
+</div>
+<div class="col-span-1 text-right text-title-md font-title-md text-on-surface">
+                            4,50 €
+                        </div>
+<div class="col-span-2 flex justify-end space-x-2">
+<button class="p-2 text-secondary hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors" title="Ajuster le stock">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="px-3 py-1.5 bg-error text-on-error rounded-lg text-label-md font-label-md hover:bg-on-error-container transition-colors shadow-sm">
+                                Commander
+                            </button>
+</div>
+</div>
+<!-- Row 3: Medium Stock -->
+<div class="grid grid-cols-12 gap-4 p-md items-center hover:bg-surface-bright transition-colors group">
+<div class="col-span-4 flex items-center">
+<div class="w-1 h-10 bg-transparent group-hover:bg-primary-container rounded-r-full absolute left-0 transition-colors"></div>
+<div class="ml-2">
+<p class="text-title-md font-title-md text-on-surface">Spasfon</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">80 mg - Comprimés enrobés</p>
+</div>
+</div>
+<div class="col-span-2 text-mono-md font-mono-md text-secondary">
+                            3400934567890
+                        </div>
+<div class="col-span-3">
+<div class="flex justify-between text-body-sm font-body-sm mb-1">
+<span class="text-on-surface-variant">85 / 200 unités</span>
+<span class="text-tertiary-container font-medium text-amber-500">42%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5">
+<!-- Using arbitrary class here just for the specific amber warning color as per requirement to highlight low stock visually, though relying on theme where possible -->
+<div class="bg-amber-500 h-1.5 rounded-full" style="width: 42%"></div>
+</div>
+<p class="text-label-sm font-label-sm text-secondary mt-1">Dernier réassort: 20/09/2023</p>
+</div>
+<div class="col-span-1 text-right text-title-md font-title-md text-on-surface">
+                            3,20 €
+                        </div>
+<div class="col-span-2 flex justify-end space-x-2">
+<button class="p-2 text-secondary hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors" title="Ajuster le stock">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="px-3 py-1.5 border border-primary text-primary rounded-lg text-label-md font-label-md hover:bg-surface-container-low transition-colors">
+                                Commander
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination (Simplified) -->
+<div class="flex justify-between items-center mt-md text-body-sm font-body-sm text-secondary">
+<span>Affichage de 1 à 3 sur 1,240 produits</span>
+<div class="flex space-x-2">
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container-low disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline docked full-width bottom-0 z-50">
+<div class="fixed bottom-0 left-0 w-full flex justify-between items-center px-lg py-sm z-50 bg-surface-container-highest">
+<div class="text-label-sm font-label-sm text-on-surface-variant dark:text-on-secondary-fixed-variant">
+                © 2024 DÔCTÔLI Pharmacy POS
+            </div>
+<div class="flex space-x-lg">
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:underline transition-colors" href="#">Support Technique</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:underline transition-colors" href="#">Conditions d'utilisation</a>
+</div>
+</div>
+</footer>
+</body></html>

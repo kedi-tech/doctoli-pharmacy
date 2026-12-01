@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Export PDF - DÔCTÔLI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#3c4a42",
+                      "error-container": "#ffdad6",
+                      "background": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#f8f9ff",
+                      "tertiary-fixed-dim": "#adc6ff",
+                      "tertiary-container": "#71a1ff",
+                      "on-secondary-fixed-variant": "#3c475a",
+                      "on-secondary-fixed": "#111c2d",
+                      "on-tertiary-fixed": "#001a42",
+                      "outline-variant": "#bbcabf",
+                      "on-background": "#0b1c30",
+                      "surface-container-low": "#eff4ff",
+                      "primary-fixed": "#6ffbbe",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#4edea3",
+                      "primary-fixed-dim": "#4edea3",
+                      "primary-container": "#10b981",
+                      "secondary-fixed-dim": "#bcc7de",
+                      "surface-dim": "#cbdbf5",
+                      "surface-bright": "#f8f9ff",
+                      "primary": "#006c49",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-container": "#e5eeff",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-tertiary-container": "#00367a",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#005236",
+                      "outline": "#6c7a71",
+                      "surface-container-high": "#dce9ff",
+                      "on-primary-container": "#00422b",
+                      "on-primary-fixed": "#002113",
+                      "on-primary": "#ffffff",
+                      "on-secondary-container": "#586377",
+                      "error": "#ba1a1a",
+                      "on-surface": "#0b1c30",
+                      "secondary-fixed": "#d8e3fb",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#213145",
+                      "tertiary": "#005ac2",
+                      "surface-tint": "#006c49",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary-fixed": "#d8e2ff",
+                      "on-tertiary-fixed-variant": "#004395",
+                      "secondary": "#545f73",
+                      "secondary-container": "#d5e0f8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "tablet-margin": "20px",
+                      "lg": "24px",
+                      "base": "4px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "touch-target-min": "44px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ],
+                      "mono-md": [
+                              "monospace"
+                      ],
+                      "title-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "mono-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "title-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-tablet-margin h-touch-target-min z-50 sticky top-0">
+<div class="flex items-center gap-md">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">DÔCTÔLI</div>
+<nav class="hidden md:flex gap-md ml-lg">
+<a class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-md" href="#">Commandes</a>
+<a class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-md" href="#">Catalogue</a>
+<a class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-md" href="#">Patients</a>
+<a class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-md" href="#">Statistiques</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm">
+<!-- Search bar placeholder - standard right positioning -->
+<div class="relative hidden sm:block">
+<input class="bg-surface-container border-none rounded-full py-2 pl-4 pr-10 text-body-md font-body-md text-on-surface w-64 focus:ring-2 focus:ring-primary h-touch-target-min" placeholder="Recherche rapide..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors h-touch-target-min w-touch-target-min flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors h-touch-target-min w-touch-target-min flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="Pharmacist Profile" class="w-10 h-10 rounded-full border border-outline-variant object-cover ml-2" data-alt="A small circular profile picture of a female pharmacist wearing a white coat, looking professional in a well-lit modern pharmacy environment. The lighting is soft and neutral, conveying trust and healthcare professionalism. Shot in light mode." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHdjStzHpIjYk_8hc2SLTH7dTUkI-FFpOk834I1NTnkGiOvkFHU4DyrB1h-WFAl-sdW_zUnMRQp3CWkBYYbA4ueygOXDwfyM79HF2mlWx_5fFOLiMwOyu3CxzJjjTf9yAXEF6sX2ugQjg8ualNixfVEIWdPRGrPqIxUtsLclxbLQ4mr4Z5hEKITHnGRh2NrJ4DAk7jVtCYRhcptA4LwkEU2fddBcEh-lodn-qtNIg-IbA-CQHXGtwr"/>
+</div>
+</header>
+<!-- Main Content Grid -->
+<main class="flex-grow p-tablet-margin grid grid-cols-1 lg:grid-cols-12 gap-md overflow-hidden h-[calc(100vh-64px)]">
+<!-- Left Sidebar: Export Settings -->
+<aside class="lg:col-span-4 xl:col-span-3 flex flex-col bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm h-full overflow-y-auto">
+<div class="p-lg border-b border-outline-variant">
+<div class="flex items-center gap-sm mb-2">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="ios_share">ios_share</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Exporter Commande</h2>
+</div>
+<p class="text-body-md font-body-md text-secondary">Configuration du document pour l'ordre #ORD-9284</p>
+</div>
+<div class="p-lg flex-grow flex flex-col gap-xl">
+<!-- Document Type -->
+<div>
+<h3 class="text-label-md font-label-md text-on-surface mb-sm">TYPE DE DOCUMENT</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center p-3 rounded-lg border border-primary bg-primary-container/10 cursor-pointer transition-colors">
+<input checked="" class="text-primary focus:ring-primary h-4 w-4" name="docType" type="radio"/>
+<span class="ml-3 text-body-md font-body-md text-on-surface font-medium">Facture</span>
+<span class="material-symbols-outlined ml-auto text-primary" data-icon="receipt">receipt</span>
+</label>
+<label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors">
+<input class="text-primary focus:ring-primary h-4 w-4" name="docType" type="radio"/>
+<span class="ml-3 text-body-md font-body-md text-on-surface">Reçu</span>
+<span class="material-symbols-outlined ml-auto text-on-surface-variant" data-icon="receipt_long">receipt_long</span>
+</label>
+<label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors">
+<input class="text-primary focus:ring-primary h-4 w-4" name="docType" type="radio"/>
+<span class="ml-3 text-body-md font-body-md text-on-surface">Ordonnance certifiée</span>
+<span class="material-symbols-outlined ml-auto text-on-surface-variant" data-icon="prescriptions">prescriptions</span>
+</label>
+</div>
+</div>
+<!-- Inclusion Options -->
+<div>
+<h3 class="text-label-md font-label-md text-on-surface mb-sm">INCLURE DANS LE DOCUMENT</h3>
+<div class="flex flex-col gap-3">
+<label class="flex items-center justify-between cursor-pointer">
+<span class="text-body-md font-body-md text-on-surface">Logo de la pharmacie</span>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-primary bg-primary right-0 transition-transform duration-200 ease-in-out" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary-container cursor-pointer" for="toggle1"></label>
+</div>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="text-body-md font-body-md text-on-surface">Détails patient</span>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-primary bg-primary right-0 transition-transform duration-200 ease-in-out" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary-container cursor-pointer" for="toggle2"></label>
+</div>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="text-body-md font-body-md text-on-surface">Coordonnées mutuelle</span>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-outline-variant bg-outline-variant left-0 transition-transform duration-200 ease-in-out" id="toggle3" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer" for="toggle3"></label>
+</div>
+</label>
+</div>
+</div>
+<!-- Format Selection -->
+<div>
+<h3 class="text-label-md font-label-md text-on-surface mb-sm">FORMAT DE FICHIER</h3>
+<div class="grid grid-cols-2 gap-2">
+<button class="bg-primary text-on-primary py-2 px-4 rounded-lg text-label-md font-label-md flex items-center justify-center gap-2 h-touch-target-min hover:brightness-95 transition-all">
+                            PDF
+                        </button>
+<button class="bg-surface border border-outline-variant text-on-surface py-2 px-4 rounded-lg text-label-md font-label-md flex items-center justify-center gap-2 h-touch-target-min hover:bg-surface-container-low transition-all">
+                            Excel/CSV
+                        </button>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Actions -->
+<div class="p-lg bg-surface-container-lowest border-t border-outline-variant mt-auto sticky bottom-0">
+<button class="w-full bg-primary text-on-primary h-touch-target-min rounded-xl text-title-md font-title-md flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors shadow-sm mb-3">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                    Télécharger le PDF
+                </button>
+<button class="w-full bg-surface border border-outline-variant text-primary h-touch-target-min rounded-xl text-title-md font-title-md flex items-center justify-center gap-2 hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+                    Partager par Email
+                </button>
+</div>
+</aside>
+<!-- Right Content: PDF Preview -->
+<section class="lg:col-span-8 xl:col-span-9 bg-surface-container rounded-xl border border-outline-variant shadow-sm flex flex-col h-full overflow-hidden">
+<div class="bg-surface-container-low p-sm border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+<span class="text-label-md font-label-md uppercase tracking-wider">Aperçu du document</span>
+</div>
+<div class="flex gap-2">
+<button class="p-1 rounded hover:bg-surface-variant text-secondary transition-colors" title="Zoom Arrière"><span class="material-symbols-outlined" data-icon="zoom_out">zoom_out</span></button>
+<span class="text-label-sm font-label-sm text-secondary self-center">100%</span>
+<button class="p-1 rounded hover:bg-surface-variant text-secondary transition-colors" title="Zoom Avant"><span class="material-symbols-outlined" data-icon="zoom_in">zoom_in</span></button>
+</div>
+</div>
+<div class="flex-grow overflow-auto p-xl flex justify-center bg-[#E2E8F0]">
+<!-- PDF Sheet (A4 Proportion) -->
+<div class="bg-white w-[210mm] min-h-[297mm] shadow-lg flex flex-col p-[20mm] relative">
+<!-- Header -->
+<div class="flex justify-between items-start border-b-2 border-primary pb-6 mb-8">
+<div>
+<img alt="DÔCTÔLI Pharmacy Logo" class="w-48 h-auto object-contain mb-2" src="https://lh3.googleusercontent.com/aida/AP1WRLsNSVF-d7tIFrTK0oXbNTXwuZU5WbF6npw9faISjXRzIj2SjsOHSTFZdGGVBv0gmmmJoHmT5R6UTqz01-47Jl4C3BUVW-JL-8vuNpnz5dheIW36DWag1t0MFka7Rm7KPNaXTkMu1btlnVjkAEaiGRsuf8aN_kHM0VBFJkin-w96vP8QZqIyfSy5qwI43pqXJV5PpMpb9aDHS9upg-9Y-TQqMwPZ0XWx6bd1In-8a9EkO5oT5XSK1PfWnG0"/>
+<div class="text-body-sm font-body-sm text-secondary">
+<p>123 Avenue de la Santé</p>
+<p>75001 Paris, France</p>
+<p>Tél: 01 23 45 67 89</p>
+</div>
+</div>
+<div class="text-right">
+<h1 class="text-display-lg font-display-lg text-primary uppercase font-bold mb-1">Facture</h1>
+<p class="text-title-md font-title-md text-on-surface">#ORD-9284</p>
+<p class="text-body-md font-body-md text-secondary mt-2">Date: 24 Octobre 2024</p>
+</div>
+</div>
+<!-- Patient Info -->
+<div class="mb-8">
+<h4 class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wide border-b border-outline-variant pb-1 mb-3">Informations Patient</h4>
+<div class="text-body-lg font-body-lg text-on-surface font-medium">Jean Dupont</div>
+<div class="text-body-md font-body-md text-secondary mt-1">N° Sécu: 1 85 05 75 123 456 78</div>
+<div class="text-body-md font-body-md text-secondary">Mutuelle: Harmonie Santé</div>
+</div>
+<!-- Order Items Table -->
+<div class="flex-grow">
+<h4 class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wide border-b border-outline-variant pb-1 mb-3">Détails de la délivrance</h4>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b-2 border-outline-variant text-label-md font-label-md text-secondary">
+<th class="py-3 px-2 w-1/2">Désignation</th>
+<th class="py-3 px-2 text-center">Qté</th>
+<th class="py-3 px-2 text-right">Prix Unitaire</th>
+<th class="py-3 px-2 text-right">Montant</th>
+</tr>
+</thead>
+<tbody class="text-body-md font-body-md text-on-surface">
+<tr class="border-b border-outline-variant/50">
+<td class="py-4 px-2">
+<div class="font-medium">Amoxicilline 500mg</div>
+<div class="text-label-sm font-label-sm text-secondary">Boîte de 12 gélules</div>
+</td>
+<td class="py-4 px-2 text-center">2</td>
+<td class="py-4 px-2 text-right">3,50 €</td>
+<td class="py-4 px-2 text-right font-medium">7,00 €</td>
+</tr>
+<tr class="border-b border-outline-variant/50">
+<td class="py-4 px-2">
+<div class="font-medium">Doliprane 1000mg</div>
+<div class="text-label-sm font-label-sm text-secondary">Boîte de 8 comprimés</div>
+</td>
+<td class="py-4 px-2 text-center">3</td>
+<td class="py-4 px-2 text-right">2,10 €</td>
+<td class="py-4 px-2 text-right font-medium">6,30 €</td>
+</tr>
+<tr class="border-b border-outline-variant/50">
+<td class="py-4 px-2">
+<div class="font-medium">Sirop Toux Sèche</div>
+<div class="text-label-sm font-label-sm text-secondary">Flacon 150ml</div>
+</td>
+<td class="py-4 px-2 text-center">1</td>
+<td class="py-4 px-2 text-right">5,90 €</td>
+<td class="py-4 px-2 text-right font-medium">5,90 €</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Financials -->
+<div class="mt-8 flex justify-end">
+<div class="w-1/2 bg-surface p-4 rounded-lg border border-outline-variant">
+<div class="flex justify-between py-2 text-body-md font-body-md text-secondary border-b border-outline-variant/30">
+<span>Sous-total</span>
+<span>19,20 €</span>
+</div>
+<div class="flex justify-between py-2 text-body-md font-body-md text-primary-container border-b border-outline-variant/30">
+<span>Prise en charge Sécurité Sociale (65%)</span>
+<span>- 12,48 €</span>
+</div>
+<div class="flex justify-between py-2 text-body-md font-body-md text-tertiary border-b border-outline-variant/30">
+<span>Prise en charge Mutuelle (35%)</span>
+<span>- 6,72 €</span>
+</div>
+<div class="flex justify-between py-3 mt-2 text-title-lg font-title-lg text-on-surface font-bold bg-surface-variant/30 px-2 rounded">
+<span>Total à payer (Reste à charge)</span>
+<span>0,00 €</span>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="mt-12 text-center text-label-sm font-label-sm text-secondary border-t border-outline-variant pt-4">
+<p>DÔCTÔLI Pharmacie - SIRET: 123 456 789 00012 - APE: 4773Z</p>
+<p>Document généré électroniquement le 24/10/2024</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+        // Simple script to handle toggle visual states if needed, though pure CSS works for the UI presentation.
+        // Handled via Tailwind peer/checked classes in production, using simple explicit styling here for predictability.
+    </script>
+</body></html>

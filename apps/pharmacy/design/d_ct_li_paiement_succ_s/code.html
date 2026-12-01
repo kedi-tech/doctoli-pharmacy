@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Paiement et Finalisation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#d8e2ff",
+                        "on-primary-fixed-variant": "#005236",
+                        "surface": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "inverse-primary": "#4edea3",
+                        "tertiary": "#005ac2",
+                        "secondary-fixed": "#d8e3fb",
+                        "surface-variant": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#001a42",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e5eeff",
+                        "on-surface-variant": "#3c4a42",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "on-primary-container": "#00422b",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "primary-container": "#10b981",
+                        "primary-fixed": "#6ffbbe",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#d5e0f8",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary-container": "#586377",
+                        "outline-variant": "#bbcabf",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#4edea3",
+                        "on-tertiary-container": "#00367a",
+                        "secondary": "#545f73",
+                        "on-background": "#0b1c30",
+                        "surface-container-low": "#eff4ff",
+                        "surface-bright": "#f8f9ff",
+                        "background": "#f8f9ff",
+                        "tertiary-container": "#71a1ff",
+                        "on-primary-fixed": "#002113",
+                        "on-secondary-fixed": "#111c2d",
+                        "on-secondary": "#ffffff",
+                        "outline": "#6c7a71",
+                        "surface-tint": "#006c49",
+                        "primary": "#006c49",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#0b1c30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "tablet-margin": "20px",
+                        "touch-target-min": "44px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "mono-md": ["monospace"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "mono-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse-soft {
+            animation: pulseSoft 2s infinite;
+        }
+
+        @keyframes pulseSoft {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-tablet-margin h-touch-target-min z-50 sticky top-0">
+<div class="flex items-center gap-lg">
+<span class="text-headline-md font-headline-md font-bold text-primary tracking-tight">DÔCTÔLI</span>
+<nav class="hidden md:flex gap-lg ml-xl">
+<a class="text-secondary font-medium hover:text-primary transition-colors py-sm" href="#">Commandes</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors py-sm" href="#">Catalogue</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors py-sm" href="#">Patients</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors py-sm" href="#">Statistiques</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm">
+<button aria-label="Notifications" class="h-touch-target-min w-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-primary">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="Paramètres" class="h-touch-target-min w-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-primary">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-sm cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="Pharmacist Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a pharmacist in a clean, brightly lit clinical environment. The pharmacist is wearing a crisp white coat. The background is a slightly blurred modern pharmacy setting with organized shelves. The lighting is soft and natural, emphasizing trust and cleanliness. High-resolution, professional corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW2oeRTMm8t7fj7Nzg-R0wJWmGLFa4dlnwiVwWtx1P8YSCRK5UCLUN5qjl3-XaSobA6KcT1HGPkTQJXByEOl4e8-VHnUmQvsuY85n0IuRx7kMzIRhnjxmp8PbTzkFUBfcGkhiOoK396VKZTNDXHV1tkSPWFf7uXAc_9uy1IOnoZwISZt-zl0UWnu2BlKFlDTmh92nn71aB1V8J9PPnIXGB2ZGn3YQqcK2uDjWa-t4kBJKwmQl3jKVW"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:flex-row relative">
+<!-- Left Column: Navigation/Context (Suppressed for transactional focus, utilizing a back button instead) -->
+<div class="w-full md:w-20 lg:w-64 border-r border-outline-variant bg-surface hidden md:flex flex-col py-md px-sm relative z-10">
+<button class="flex items-center gap-sm text-secondary hover:text-primary transition-colors p-sm rounded-lg hover:bg-surface-container-low mb-lg w-full text-left">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+<span class="font-title-md text-title-md hidden lg:inline">Retour aux commandes</span>
+</button>
+<div class="hidden lg:block mt-auto pb-lg">
+<div class="text-label-sm font-label-sm text-secondary mb-xs uppercase tracking-wider">Session Active</div>
+<div class="text-body-sm font-body-sm font-medium">Caisse Principale 01</div>
+<div class="text-label-sm font-label-sm text-primary flex items-center gap-xs mt-xs">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                    Connecté
+                </div>
+</div>
+</div>
+<!-- Center Workspace -->
+<div class="flex-1 p-tablet-margin md:p-xl bg-surface-container-lowest overflow-y-auto relative z-0 flex justify-center items-start">
+<!-- View Controller (Toggles between Payment and Success) -->
+<div class="w-full max-w-4xl relative min-h-[600px]" id="view-container">
+<!-- 1. Payment View (Active initially) -->
+<div class="fade-in w-full absolute inset-0" id="payment-view">
+<header class="mb-lg flex justify-between items-end border-b border-outline-variant pb-md">
+<div>
+<div class="flex items-center gap-sm mb-sm">
+<span class="bg-error-container text-on-error-container px-sm py-xs rounded-sm text-label-md font-label-md uppercase tracking-wider pulse-soft flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="pending">pending</span>
+                                    En attente de paiement
+                                </span>
+<span class="text-label-sm font-label-sm text-secondary">CMD-2024-0892</span>
+</div>
+<h1 class="text-display-lg font-display-lg text-on-surface">Facturation</h1>
+<p class="text-body-md font-body-md text-secondary mt-xs">Patient: #84930 (Anonymisé)</p>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Invoice Details -->
+<div class="lg:col-span-2 space-y-md">
+<!-- Items List -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="bg-surface-container-low px-md py-sm border-b border-outline-variant flex justify-between items-center">
+<h2 class="text-title-md font-title-md text-on-surface">Détail des médicaments</h2>
+<span class="text-label-md font-label-md text-secondary">3 Articles</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Item Row -->
+<div class="px-md py-sm flex justify-between items-center hover:bg-surface-bright transition-colors border-l-4 border-l-transparent">
+<div class="flex flex-col">
+<span class="text-body-lg font-body-lg font-medium text-on-surface">Amoxicilline 500mg</span>
+<span class="text-body-sm font-body-sm text-secondary">Boîte de 12 gélules - Ordonnance requise</span>
+</div>
+<div class="text-right">
+<div class="text-title-md font-title-md text-on-surface">5.40 €</div>
+<div class="text-label-sm font-label-sm text-primary-container bg-primary-container/10 px-xs rounded mt-xs inline-block">100% Mutuelle</div>
+</div>
+</div>
+<!-- Item Row -->
+<div class="px-md py-sm flex justify-between items-center hover:bg-surface-bright transition-colors border-l-4 border-l-transparent">
+<div class="flex flex-col">
+<span class="text-body-lg font-body-lg font-medium text-on-surface">Doliprane 1000mg</span>
+<span class="text-body-sm font-body-sm text-secondary">Boîte de 8 comprimés</span>
+</div>
+<div class="text-right">
+<div class="text-title-md font-title-md text-on-surface">2.10 €</div>
+<div class="text-label-sm font-label-sm text-secondary bg-surface-variant px-xs rounded mt-xs inline-block">Hors Mutuelle</div>
+</div>
+</div>
+<!-- Item Row -->
+<div class="px-md py-sm flex justify-between items-center hover:bg-surface-bright transition-colors border-l-4 border-l-transparent">
+<div class="flex flex-col">
+<span class="text-body-lg font-body-lg font-medium text-on-surface">Sirop Toux Sèche</span>
+<span class="text-body-sm font-body-sm text-secondary">Flacon 150ml</span>
+</div>
+<div class="text-right">
+<div class="text-title-md font-title-md text-on-surface">6.50 €</div>
+<div class="text-label-sm font-label-sm text-secondary bg-surface-variant px-xs rounded mt-xs inline-block">Hors Mutuelle</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Mutuelle Info -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md flex items-start gap-md">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-sm rounded-lg flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="health_and_safety" data-weight="fill" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+</div>
+<div>
+<h3 class="text-title-md font-title-md text-on-surface">Couverture Mutuelle Appliquée</h3>
+<p class="text-body-sm font-body-sm text-secondary mt-xs">Carte vitale scannée le 24/10/2024 à 14:32. Tiers payant intégral sur les médicaments prescrits.</p>
+</div>
+</div>
+</div>
+<!-- Payment Summary (Sticky Right Column) -->
+<div class="lg:col-span-1">
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm p-md sticky top-xl">
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-md">Résumé</h2>
+<div class="space-y-sm border-b border-outline-variant pb-md mb-md">
+<div class="flex justify-between items-center">
+<span class="text-body-md font-body-md text-secondary">Total médicaments</span>
+<span class="text-body-md font-body-md font-medium text-on-surface">14.00 €</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-md font-body-md text-secondary">Prise en charge (Mutuelle)</span>
+<span class="text-body-md font-body-md font-medium text-primary">-5.40 €</span>
+</div>
+</div>
+<div class="flex justify-between items-end mb-lg">
+<span class="text-title-md font-title-md text-on-surface">Reste à charge</span>
+<span class="text-display-lg font-display-lg text-on-surface">8.60 €</span>
+</div>
+<!-- Action Buttons -->
+<div class="space-y-sm">
+<button class="w-full h-[56px] bg-primary hover:bg-surface-tint text-on-primary rounded-xl flex items-center justify-center gap-sm transition-colors text-title-md font-title-md shadow-sm" onclick="document.getElementById('payment-view').style.display='none'; document.getElementById('success-view').style.display='block';">
+<span class="material-symbols-outlined" data-icon="credit_card">credit_card</span>
+                                        Encaisser 8.60 €
+                                    </button>
+<button class="w-full h-touch-target-min border border-outline text-secondary hover:bg-surface-variant hover:text-on-surface transition-colors rounded-xl flex items-center justify-center gap-sm text-body-md font-body-md">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+                                        Autres méthodes
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Success View (Hidden initially) -->
+<div class="fade-in w-full absolute inset-0 hidden" id="success-view">
+<div class="h-full flex flex-col items-center justify-center pt-xl">
+<!-- Success Hero -->
+<div class="text-center mb-xl">
+<div class="w-24 h-24 bg-primary-container rounded-full flex items-center justify-center mx-auto mb-lg">
+<span class="material-symbols-outlined text-[64px] text-on-primary-container" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<h1 class="text-display-lg font-display-lg text-on-surface mb-sm">Commande Terminée</h1>
+<p class="text-headline-sm font-headline-sm text-secondary">Le colis est prêt pour la remise.</p>
+</div>
+<!-- Handoff Card -->
+<div class="w-full max-w-md bg-surface border border-outline-variant rounded-2xl shadow-sm overflow-hidden text-center mb-xl">
+<div class="bg-surface-container-low py-sm border-b border-outline-variant">
+<span class="text-label-md font-label-md text-secondary uppercase tracking-wider">Code de Retrait</span>
+</div>
+<div class="p-xl bg-white flex flex-col items-center justify-center">
+<!-- Dummy QR Code Graphic using basic styling -->
+<div class="w-48 h-48 border-4 border-on-surface p-sm mb-lg bg-white relative">
+<div class="absolute inset-2 grid grid-cols-4 grid-rows-4 gap-1">
+<div class="bg-on-surface col-span-2 row-span-2"></div>
+<div class="bg-on-surface col-start-4"></div>
+<div class="bg-on-surface row-start-2 col-start-3"></div>
+<div class="bg-on-surface row-start-3 col-span-2"></div>
+<div class="bg-on-surface row-start-4 col-start-2 col-span-2"></div>
+<div class="bg-on-surface row-start-4 col-start-4"></div>
+</div>
+</div>
+<div class="text-mono-md font-mono-md text-[32px] tracking-[0.25em] text-on-surface font-bold bg-surface-container px-lg py-sm rounded-lg">
+                                    849-302
+                                </div>
+</div>
+<div class="p-md bg-surface-container-low text-body-sm font-body-sm text-secondary border-t border-outline-variant">
+                                Scannez ce code ou saisissez la référence numérique pour finaliser la remise au comptoir.
+                            </div>
+</div>
+<!-- Post-Action Navigation -->
+<div class="flex gap-md">
+<button class="h-[56px] px-xl border border-outline text-secondary hover:bg-surface-variant hover:text-on-surface transition-colors rounded-xl flex items-center justify-center gap-sm text-title-md font-title-md" onclick="document.getElementById('success-view').style.display='none'; document.getElementById('payment-view').style.display='block';">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+                                Imprimer Ticket
+                            </button>
+<button class="h-[56px] px-xl bg-primary hover:bg-surface-tint text-on-primary rounded-xl flex items-center justify-center gap-sm transition-colors text-title-md font-title-md shadow-sm" onclick="document.getElementById('success-view').style.display='none'; document.getElementById('payment-view').style.display='block';">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                                Nouvelle Commande
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Action Sidebar (Nav JSON translation - docked right) -->
+<aside class="hidden xl:flex flex-col border-l border-outline-variant bg-surface-container dark:bg-inverse-surface fixed right-0 top-0 h-full w-64 p-md z-40 shadow-sm pt-[72px]"> <!-- pt-[72px] to clear header -->
+<div class="mb-lg mt-md text-center">
+<div class="w-16 h-16 mx-auto bg-surface rounded-full flex items-center justify-center border border-outline-variant shadow-sm mb-sm text-primary">
+<span class="material-symbols-outlined text-[32px]" data-icon="local_pharmacy">local_pharmacy</span>
+</div>
+<h2 class="text-title-lg font-title-lg text-on-surface dark:text-inverse-on-surface font-bold">Actions Commande</h2>
+<p class="text-label-md font-label-md text-secondary mt-xs uppercase tracking-wider">Sélectionner une action</p>
+</div>
+<nav class="flex flex-col gap-sm flex-1 mt-md">
+<!-- Accepter -->
+<button class="w-full flex items-center gap-md p-md text-on-surface-variant dark:text-secondary-fixed-dim hover:bg-surface-variant hover:brightness-95 transition-all rounded-xl text-left">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+<span class="text-label-md font-label-md">Accepter</span>
+</button>
+<!-- Refuser -->
+<button class="w-full flex items-center gap-md p-md text-on-surface-variant dark:text-secondary-fixed-dim hover:bg-surface-variant hover:brightness-95 transition-all rounded-xl text-left">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+<span class="text-label-md font-label-md">Refuser</span>
+</button>
+<!-- Vérifier -->
+<button class="w-full flex items-center gap-md p-md text-on-surface-variant dark:text-secondary-fixed-dim hover:bg-surface-variant hover:brightness-95 transition-all rounded-xl text-left">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="text-label-md font-label-md">Vérifier</span>
+</button>
+<!-- Payer (Active State) -->
+<button class="w-full flex items-center gap-md p-md bg-primary-container text-on-primary-container dark:bg-primary-fixed-dim dark:text-on-primary-fixed rounded-xl scale-95 duration-100 transition-all text-left">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-label-md font-label-md font-bold">Payer</span>
+</button>
+</nav>
+</aside>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest border-t border-outline-variant fixed bottom-0 left-0 w-full flex justify-between items-center px-lg py-sm z-50">
+<span class="text-label-md font-bold text-primary">© 2024 DÔCTÔLI Pharmacy POS</span>
+<div class="flex gap-md">
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:underline" href="#">Support Technique</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:underline" href="#">Conditions d'utilisation</a>
+</div>
+</footer>
+</body></html>

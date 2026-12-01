@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Historique des Commandes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#4edea3",
+                      "primary-fixed-dim": "#4edea3",
+                      "secondary": "#545f73",
+                      "surface-tint": "#006c49",
+                      "on-secondary-fixed": "#111c2d",
+                      "secondary-fixed": "#d8e3fb",
+                      "inverse-surface": "#213145",
+                      "on-primary-fixed": "#002113",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#d8e2ff",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#cbdbf5",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed": "#6ffbbe",
+                      "surface-container": "#e5eeff",
+                      "secondary-container": "#d5e0f8",
+                      "on-tertiary-fixed": "#001a42",
+                      "on-surface-variant": "#3c4a42",
+                      "outline-variant": "#bbcabf",
+                      "background": "#f8f9ff",
+                      "on-tertiary-container": "#00367a",
+                      "tertiary": "#005ac2",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#dce9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-tertiary-fixed-variant": "#004395",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#0b1c30",
+                      "surface-bright": "#f8f9ff",
+                      "primary": "#006c49",
+                      "tertiary-container": "#71a1ff",
+                      "primary-container": "#10b981",
+                      "surface-variant": "#d3e4fe",
+                      "on-secondary-fixed-variant": "#3c475a",
+                      "on-background": "#0b1c30",
+                      "surface-container-low": "#eff4ff",
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-primary-fixed-variant": "#005236",
+                      "on-primary-container": "#00422b",
+                      "tertiary-fixed-dim": "#adc6ff",
+                      "surface": "#f8f9ff",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#bcc7de",
+                      "on-secondary-container": "#586377",
+                      "outline": "#6c7a71"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "touch-target-min": "44px",
+                      "base": "4px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "tablet-margin": "20px",
+                      "md": "16px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "title-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "mono-md": [
+                              "monospace"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "title-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "mono-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline w-full px-tablet-margin h-touch-target-min flex justify-between items-center z-50 sticky top-0">
+<div class="flex items-center gap-lg">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">DÔCTÔLI</h1>
+<nav class="hidden md:flex gap-lg h-full items-center">
+<a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary dark:border-inverse-primary pb-1 h-full flex items-center hover:bg-surface-container-low dark:hover:bg-on-surface-variant/10 transition-colors opacity-80 duration-150" href="#">Commandes</a>
+<a class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary h-full flex items-center hover:bg-surface-container-low dark:hover:bg-on-surface-variant/10 transition-colors" href="#">Catalogue</a>
+<a class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary h-full flex items-center hover:bg-surface-container-low dark:hover:bg-on-surface-variant/10 transition-colors" href="#">Patients</a>
+<a class="text-secondary dark:text-secondary-fixed-dim font-medium hover:text-primary h-full flex items-center hover:bg-surface-container-low dark:hover:bg-on-surface-variant/10 transition-colors" href="#">Statistiques</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<!-- Search Bar: Right side as per JSON -->
+<div class="relative hidden md:block">
+<input class="pl-md pr-xl py-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface w-64 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="Rechercher une commande..." type="text"/>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+</div>
+<button class="w-[44px] h-[44px] flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-[44px] h-[44px] flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden border border-outline-variant ml-sm">
+<img alt="Pharmacist Profile" class="w-full h-full object-cover" data-alt="A highly detailed close-up portrait of a professional pharmacist in a clean, modern clinical setting. Bright, sterile light mode lighting highlights the crisp white coat. Deep blacks and pristine whites dominate the aesthetic, conveying trust and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3XhswCIkhLeFw6yTHNKYWRjMthe4NeVetcCwARHVU5GpUPkmRi7ZhvGmDAHlnCHbhkkpnxhe4UM3ESQFtEpzwUC73hU4zhr3SfSlhnXGoG8XXqcFHw5a3jjzWCh4VQa0n_r_0nchYme7uVAUnyv_aCX6pcANiXQrftOxnMOdMZntBiqpI6v-Cc2SN2YzYtAeTQCajvJ-yybeG5qDwWBR8FXXiFzZ1m3J754zcnJGr2NqPFSwg_S2J"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col p-tablet-margin gap-lg pb-32">
+<!-- Header & Filters -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Historique des Commandes</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Consultez et gérez les commandes récentes de la pharmacie.</p>
+</div>
+<div class="flex flex-wrap gap-sm">
+<div class="relative">
+<select class="appearance-none pl-md pr-xl py-sm rounded-lg border border-outline-variant bg-surface-container-lowest text-body-sm font-body-sm text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none min-h-[44px]">
+<option>Aujourd'hui</option>
+<option>7 Derniers Jours</option>
+<option>Ce Mois</option>
+<option>Personnalisé...</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">calendar_today</span>
+</div>
+<div class="relative">
+<select class="appearance-none pl-md pr-xl py-sm rounded-lg border border-outline-variant bg-surface-container-lowest text-body-sm font-body-sm text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none min-h-[44px]">
+<option>Tous les Types</option>
+<option>Ordonnance</option>
+<option>Vente Libre</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">filter_alt</span>
+</div>
+<button class="min-h-[44px] px-md bg-surface-container border border-outline-variant rounded-lg text-body-sm font-body-sm font-medium text-on-surface hover:bg-surface-variant transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Exporter
+                </button>
+</div>
+</div>
+<!-- Data Table Container (Level 1 Surface) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex-grow flex flex-col shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant sticky top-0 z-10">
+<tr>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-semibold w-24">ID Cmd</th>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Date/Heure</th>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Patient / Client</th>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Type</th>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-semibold text-right">Montant</th>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-semibold text-center">Statut</th>
+<th class="px-md py-sm text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-semibold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant bg-surface-container-lowest">
+<!-- Row 1: Completed -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer relative border-l-4 border-l-transparent hover:border-l-primary">
+<td class="px-md py-sm text-mono-md font-mono-md text-on-surface">#ORD-9284</td>
+<td class="px-md py-sm text-body-sm font-body-sm text-on-surface-variant">
+<div>14 Nov 2024</div>
+<div class="text-[11px]">10:45 AM</div>
+</td>
+<td class="px-md py-sm text-body-md font-body-md font-medium text-on-surface">Jean Dupont</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center gap-xs text-label-sm font-label-sm text-tertiary bg-tertiary-container/20 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">prescriptions</span> Ordonnance
+                                </span>
+</td>
+<td class="px-md py-sm text-body-md font-body-md font-medium text-on-surface text-right">45.50 €</td>
+<td class="px-md py-sm text-center">
+<span class="inline-block text-label-sm font-label-sm uppercase tracking-wide bg-primary-container/20 text-primary-container font-bold px-2 py-1 rounded">Terminé</span>
+</td>
+<td class="px-md py-sm text-right">
+<button class="min-h-[36px] px-sm text-primary font-medium text-body-sm hover:bg-primary/10 rounded transition-colors flex items-center justify-end w-full gap-xs">
+                                    Détails <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Pending (Active state simulation) -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer relative border-l-4 border-l-primary bg-primary/5">
+<td class="px-md py-sm text-mono-md font-mono-md text-on-surface">#ORD-9285</td>
+<td class="px-md py-sm text-body-sm font-body-sm text-on-surface-variant">
+<div>14 Nov 2024</div>
+<div class="text-[11px]">11:15 AM</div>
+</td>
+<td class="px-md py-sm text-body-md font-body-md font-medium text-on-surface">Marie Curie</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center gap-xs text-label-sm font-label-sm text-on-surface-variant bg-surface-variant px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">shopping_basket</span> Vente Libre
+                                </span>
+</td>
+<td class="px-md py-sm text-body-md font-body-md font-medium text-on-surface text-right">12.90 €</td>
+<td class="px-md py-sm text-center">
+<span class="inline-block text-label-sm font-label-sm uppercase tracking-wide bg-amber-100 text-amber-800 font-bold px-2 py-1 rounded">En Attente</span>
+</td>
+<td class="px-md py-sm text-right">
+<button class="min-h-[36px] px-sm text-primary font-medium text-body-sm hover:bg-primary/10 rounded transition-colors flex items-center justify-end w-full gap-xs">
+                                    Détails <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Refunded -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer relative border-l-4 border-l-transparent hover:border-l-primary">
+<td class="px-md py-sm text-mono-md font-mono-md text-on-surface">#ORD-9281</td>
+<td class="px-md py-sm text-body-sm font-body-sm text-on-surface-variant">
+<div>13 Nov 2024</div>
+<div class="text-[11px]">15:30 PM</div>
+</td>
+<td class="px-md py-sm text-body-md font-body-md font-medium text-on-surface">Client Anonyme</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center gap-xs text-label-sm font-label-sm text-on-surface-variant bg-surface-variant px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">shopping_basket</span> Vente Libre
+                                </span>
+</td>
+<td class="px-md py-sm text-body-md font-body-md font-medium text-on-surface-variant line-through text-right">8.50 €</td>
+<td class="px-md py-sm text-center">
+<span class="inline-block text-label-sm font-label-sm uppercase tracking-wide bg-secondary-container text-on-secondary-container font-bold px-2 py-1 rounded">Remboursé</span>
+</td>
+<td class="px-md py-sm text-right">
+<button class="min-h-[36px] px-sm text-primary font-medium text-body-sm hover:bg-primary/10 rounded transition-colors flex items-center justify-end w-full gap-xs">
+                                    Détails <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Cancelled -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer relative border-l-4 border-l-transparent hover:border-l-primary">
+<td class="px-md py-sm text-mono-md font-mono-md text-on-surface">#ORD-9279</td>
+<td class="px-md py-sm text-body-sm font-body-sm text-on-surface-variant">
+<div>13 Nov 2024</div>
+<div class="text-[11px]">09:12 AM</div>
+</td>
+<td class="px-md py-sm text-body-md font-body-md font-medium text-on-surface">Luc Martin</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center gap-xs text-label-sm font-label-sm text-tertiary bg-tertiary-container/20 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">prescriptions</span> Ordonnance
+                                </span>
+</td>
+<td class="px-md py-sm text-body-md font-body-md font-medium text-on-surface text-right">112.00 €</td>
+<td class="px-md py-sm text-center">
+<span class="inline-block text-label-sm font-label-sm uppercase tracking-wide bg-error-container text-on-error-container font-bold px-2 py-1 rounded">Annulé</span>
+</td>
+<td class="px-md py-sm text-right">
+<button class="min-h-[36px] px-sm text-primary font-medium text-body-sm hover:bg-primary/10 rounded transition-colors flex items-center justify-end w-full gap-xs">
+                                    Détails <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="border-t border-outline-variant bg-surface-container-lowest p-md flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Affichage 1-4 sur 128 commandes</span>
+<div class="flex gap-sm">
+<button class="min-h-[36px] min-w-[36px] flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-variant disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="min-h-[36px] min-w-[36px] flex items-center justify-center rounded border border-primary bg-primary text-on-primary">1</button>
+<button class="min-h-[36px] min-w-[36px] flex items-center justify-center rounded border border-outline-variant text-on-surface hover:bg-surface-variant">2</button>
+<button class="min-h-[36px] min-w-[36px] flex items-center justify-center rounded border border-outline-variant text-on-surface hover:bg-surface-variant">3</button>
+<button class="min-h-[36px] min-w-[36px] flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-variant">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="fixed bottom-0 left-0 w-full flex justify-between items-center px-lg py-sm z-50 bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline flat">
+<div class="text-label-md font-bold text-primary">
+            DÔCTÔLI
+        </div>
+<div class="flex items-center gap-md text-label-sm font-label-sm text-on-surface-variant dark:text-on-secondary-fixed-variant">
+<span>© 2024 DÔCTÔLI Pharmacy POS</span>
+<div class="flex gap-sm">
+<a class="hover:underline text-on-surface-variant" href="#">Support Technique</a>
+<span class="text-outline-variant">•</span>
+<a class="hover:underline text-on-surface-variant" href="#">Conditions d'utilisation</a>
+</div>
+</div>
+</footer>
+</body></html>

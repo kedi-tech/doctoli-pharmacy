@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nouvelle Commande de Stock - DÔCTÔLI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#005236",
+                        "on-surface": "#0b1c30",
+                        "surface": "#f8f9ff",
+                        "on-surface-variant": "#3c4a42",
+                        "on-primary-container": "#00422b",
+                        "surface-container-high": "#dce9ff",
+                        "on-background": "#0b1c30",
+                        "secondary-container": "#d5e0f8",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#bbcabf",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed": "#002113",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-container": "#00367a",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#006c49",
+                        "tertiary-fixed": "#d8e2ff",
+                        "secondary-fixed": "#d8e3fb",
+                        "primary-fixed": "#6ffbbe",
+                        "primary-container": "#10b981",
+                        "surface-container-highest": "#d3e4fe",
+                        "outline": "#6c7a71",
+                        "secondary": "#545f73",
+                        "on-tertiary-fixed": "#001a42",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary": "#005ac2",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "inverse-primary": "#4edea3",
+                        "primary-fixed-dim": "#4edea3",
+                        "background": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-container": "#586377",
+                        "primary": "#006c49",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#111c2d",
+                        "inverse-surface": "#213145",
+                        "tertiary-container": "#71a1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "touch-target-min": "44px",
+                        "base": "4px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "tablet-margin": "20px",
+                        "lg": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "mono-md": ["monospace"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "mono-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom styles to match the required clean POS look */
+        .card-surface {
+            background-color: theme('colors.surface-container-lowest');
+            border: 1px solid theme('colors.outline-variant');
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Touch target optimisations */
+        .touch-btn {
+            min-height: theme('spacing.touch-target-min');
+        }
+        
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar Component from JSON -->
+<header class="bg-surface border-b border-outline-variant flat no shadows flex justify-between items-center w-full px-tablet-margin h-touch-target-min z-50 relative sticky top-0">
+<div class="flex items-center gap-xl">
+<div class="text-headline-md font-headline-md font-bold text-primary tracking-tight">
+                DÔCTÔLI
+            </div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-lg h-full">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 h-full flex items-center hover:bg-surface-container-low transition-colors opacity-80 duration-150" href="#">
+<span class="text-label-md font-label-md">Commandes</span>
+</a>
+<a class="text-secondary font-medium hover:text-primary h-full flex items-center hover:bg-surface-container-low transition-colors" href="#">
+<span class="text-label-md font-label-md">Catalogue</span>
+</a>
+<a class="text-secondary font-medium hover:text-primary h-full flex items-center hover:bg-surface-container-low transition-colors" href="#">
+<span class="text-label-md font-label-md">Patients</span>
+</a>
+<a class="text-secondary font-medium hover:text-primary h-full flex items-center hover:bg-surface-container-low transition-colors" href="#">
+<span class="text-label-md font-label-md">Statistiques</span>
+</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<!-- Search Bar: on_right -->
+<div class="relative hidden lg:block mr-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 20px;">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-64 transition-all" placeholder="Rechercher..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-primary hover:text-primary-container">
+<span class="material-symbols-outlined" style="font-size: 20px;">qr_code_scanner</span>
+</button>
+</div>
+<!-- Trailing Icon Actions -->
+<button class="p-2 text-primary rounded-full hover:bg-surface-container-low transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-primary rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<!-- Profile Image -->
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden ml-sm cursor-pointer hover:ring-2 hover:ring-primary transition-all">
+<img alt="Pharmacist Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcRWn-1CUjWG2-1jt8ktV7RgWzxHarLcne1nA4E2UUXSqJZIsLoFEbDyoMx1avFReAlqvIjLaamZ3W6zVxQGcpxBweT4McV5dNiwnuKZ40U5eXXeGSXViO5upXFQq9ecsBKE1lT8d84CkUCGqamopSxV2Sz46WrvxB8haI4ZE4l-mqLRKEt4wNqCCdbuA0mHfW6zh3QPRy0FL7BZN0YLOIl69D4pmQL_XKFeJ5h0TTgl6ZrzZ-aHvq"/>
+</div>
+</div>
+</header>
+<!-- Main Content Layout - Split View Pattern -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-tablet-margin py-xl flex flex-col md:flex-row gap-lg">
+<!-- Center Column (Wide) - Order Form -->
+<div class="flex-1 flex flex-col gap-lg">
+<!-- Page Header -->
+<div class="flex items-center gap-sm mb-sm">
+<button class="p-2 text-secondary hover:bg-surface-container rounded-full transition-colors" onclick="history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-headline-md text-on-surface">Nouvelle Commande de Stock</h1>
+</div>
+<!-- Product Information Header Card (Level 1) -->
+<div class="card-surface rounded-xl p-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 bg-surface-container flex items-center justify-center rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-3xl icon-fill">medication</span>
+</div>
+<div>
+<h2 class="text-title-lg font-title-lg text-on-surface">Amoxicilline 500mg</h2>
+<div class="flex items-center gap-md mt-1">
+<span class="text-label-md font-label-md text-secondary font-mono-md">CIP: 3400936177583</span>
+<span class="text-label-md font-label-md text-secondary">•</span>
+<span class="text-label-md font-label-md text-secondary">Gélule</span>
+</div>
+</div>
+</div>
+<!-- Stock Status Badge -->
+<div class="bg-error-container/20 border border-error-container px-4 py-2 rounded-lg flex flex-col items-end">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Stock Actuel</span>
+<div class="flex items-baseline gap-1">
+<span class="text-title-lg font-title-lg text-on-error-container">12</span>
+<span class="text-body-sm font-body-sm text-on-error-container">unités</span>
+</div>
+</div>
+</div>
+<!-- Order Form Section (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Supplier Selection -->
+<div class="card-surface rounded-xl p-lg flex flex-col gap-md">
+<label class="text-title-md font-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">local_shipping</span>
+                        Fournisseur
+                    </label>
+<div class="relative mt-2">
+<select class="w-full h-14 bg-surface-container-lowest border border-outline-variant rounded-lg px-4 appearance-none text-body-lg font-body-lg text-on-surface focus:ring-2 focus:ring-primary focus:border-transparent touch-btn">
+<option value="grossiste_a">Grossiste Répartiteur A</option>
+<option value="biogaran">Laboratoire Biogaran</option>
+<option value="alliance">Alliance Healthcare</option>
+<option value="ocp">OCP Répartition</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">expand_more</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-sm mt-2 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-0.5">info</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Franco de port atteint pour ce fournisseur (minimum 150€).</p>
+</div>
+</div>
+<!-- Delivery Urgency -->
+<div class="card-surface rounded-xl p-lg flex flex-col gap-md">
+<label class="text-title-md font-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">schedule</span>
+                        Urgence de livraison
+                    </label>
+<div class="grid grid-cols-2 gap-sm mt-2">
+<!-- Standard Option -->
+<label class="relative cursor-pointer">
+<input checked="" class="peer sr-only" name="delivery" type="radio" value="standard"/>
+<div class="h-16 rounded-lg border-2 border-outline-variant peer-checked:border-primary peer-checked:bg-primary-container/10 flex flex-col items-center justify-center transition-all hover:bg-surface-container-low touch-btn">
+<span class="text-label-md font-label-md text-on-surface peer-checked:text-primary">Standard</span>
+<span class="text-label-sm font-label-sm text-secondary peer-checked:text-primary opacity-80">(24h)</span>
+</div>
+<span class="material-symbols-outlined absolute top-2 right-2 text-primary opacity-0 peer-checked:opacity-100 text-sm icon-fill">check_circle</span>
+</label>
+<!-- Urgent Option -->
+<label class="relative cursor-pointer">
+<input class="peer sr-only" name="delivery" type="radio" value="urgent"/>
+<div class="h-16 rounded-lg border-2 border-outline-variant peer-checked:border-error peer-checked:bg-error-container/20 flex flex-col items-center justify-center transition-all hover:bg-surface-container-low touch-btn">
+<span class="text-label-md font-label-md text-on-surface peer-checked:text-error">Urgent</span>
+<span class="text-label-sm font-label-sm text-secondary peer-checked:text-error opacity-80">(4h)</span>
+</div>
+<span class="material-symbols-outlined absolute top-2 right-2 text-error opacity-0 peer-checked:opacity-100 text-sm icon-fill">warning</span>
+</label>
+</div>
+</div>
+<!-- Quantity Input (Large touch friendly) -->
+<div class="card-surface rounded-xl p-lg flex flex-col gap-md md:col-span-2">
+<label class="text-title-md font-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">inventory_2</span>
+                        Quantité (Nombre de boîtes)
+                    </label>
+<div class="flex items-center justify-center gap-lg mt-4 mb-2">
+<button class="w-16 h-16 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-secondary-container transition-colors active:scale-95 border border-outline-variant shadow-sm touch-btn" onclick="decreaseQty()" type="button">
+<span class="material-symbols-outlined text-2xl">remove</span>
+</button>
+<input class="w-32 h-20 text-center text-display-lg font-display-lg text-on-surface bg-surface-container-lowest border-b-2 border-primary focus:outline-none focus:bg-surface-container-low transition-colors rounded-t-lg" id="qtyInput" max="999" min="1" oninput="updateTotal()" type="number" value="50"/>
+<button class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:brightness-95 transition-colors active:scale-95 shadow-sm touch-btn" onclick="increaseQty()" type="button">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+</div>
+<div class="flex justify-center gap-2 mt-2">
+<button class="px-4 py-2 rounded-full border border-outline-variant text-label-md font-label-md text-secondary hover:bg-surface-container transition-colors" onclick="setQty(10)" type="button">+10</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-label-md font-label-md text-secondary hover:bg-surface-container transition-colors" onclick="setQty(50)" type="button">+50</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-label-md font-label-md text-secondary hover:bg-surface-container transition-colors" onclick="setQty(100)" type="button">+100</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Narrow) - Order Summary & Actions -->
+<div class="w-full md:w-80 flex flex-col gap-md">
+<!-- Sticky Summary Card -->
+<div class="card-surface rounded-xl p-lg sticky top-24 shadow-sm flex flex-col h-full">
+<h3 class="text-title-lg font-title-lg text-on-surface mb-md border-b border-outline-variant pb-2">Récapitulatif</h3>
+<div class="flex flex-col gap-3 mb-xl flex-grow">
+<div class="flex justify-between items-center">
+<span class="text-body-md font-body-md text-on-surface-variant">Prix Unitaire (HT)</span>
+<span class="text-body-md font-body-md text-on-surface font-mono-md">2,10 €</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-md font-body-md text-on-surface-variant">Sous-total (HT)</span>
+<span class="text-body-md font-body-md text-on-surface font-mono-md" id="subtotal">105,00 €</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-md font-body-md text-on-surface-variant">TVA (2.1%)</span>
+<span class="text-body-md font-body-md text-on-surface font-mono-md" id="tva">2,21 €</span>
+</div>
+<div class="border-t border-outline-variant my-2 pt-3 flex justify-between items-end">
+<span class="text-title-md font-title-md text-on-surface">Total TTC</span>
+<span class="text-headline-md font-headline-md text-primary font-bold font-mono-md" id="total">107,21 €</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-sm mt-auto">
+<button class="w-full bg-primary text-on-primary rounded-lg text-title-md font-title-md flex items-center justify-center gap-2 hover:brightness-95 transition-all shadow-sm active:scale-95 touch-btn">
+<span class="material-symbols-outlined">check</span>
+                        Valider la commande
+                    </button>
+<button class="w-full bg-transparent border border-outline text-on-surface-variant rounded-lg text-title-md font-title-md flex items-center justify-center gap-2 hover:bg-surface-container-low transition-all touch-btn">
+                        Annuler
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Simple JS for UI interactions -->
+<script>
+        const unitPrice = 2.10;
+        const tvaRate = 0.021;
+        const qtyInput = document.getElementById('qtyInput');
+        
+        function formatCurrency(num) {
+            return num.toFixed(2).replace('.', ',') + ' €';
+        }
+
+        function updateTotal() {
+            let qty = parseInt(qtyInput.value) || 0;
+            if (qty < 0) qty = 0;
+            
+            const subtotal = qty * unitPrice;
+            const tva = subtotal * tvaRate;
+            const total = subtotal + tva;
+            
+            document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+            document.getElementById('tva').textContent = formatCurrency(tva);
+            document.getElementById('total').textContent = formatCurrency(total);
+        }
+
+        function increaseQty() {
+            qtyInput.value = parseInt(qtyInput.value || 0) + 1;
+            updateTotal();
+        }
+
+        function decreaseQty() {
+            const current = parseInt(qtyInput.value || 0);
+            if (current > 1) {
+                qtyInput.value = current - 1;
+                updateTotal();
+            }
+        }
+        
+        function setQty(val) {
+             qtyInput.value = parseInt(qtyInput.value || 0) + val;
+             updateTotal();
+        }
+    </script>
+</body></html>
