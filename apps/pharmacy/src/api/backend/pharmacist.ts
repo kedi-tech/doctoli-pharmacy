@@ -122,8 +122,8 @@ export const backendPharmacistApi: CounterApi = {
     return detail(order);
   },
 
-  async confirmDirectOrder(id, lines) {
-    await http.put(`${path(id)}/quote`, fromQuoteLines(lines));
+  async confirmDirectOrder(id) {
+    // PUT /quote answers invalid_transition on a DIRECT order: its lines are fixed at creation.
     const order = await http.post<unknown>(`${path(id)}/confirm`);
     changed();
     return detail(order);

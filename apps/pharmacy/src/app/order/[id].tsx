@@ -166,10 +166,12 @@ function QuoteEditor({
     if (!canSend) return;
     setBusy(true);
     try {
-      await pharmacistApi.saveQuoteLines(order.id, lines);
       if (order.kind === OrderKind.DIRECT) {
+        // A direct basket keeps the lines the patient chose: the backend only
+        // saves quote lines on prescription orders.
         await pharmacistApi.confirmDirectOrder(order.id, lines);
       } else {
+        await pharmacistApi.saveQuoteLines(order.id, lines);
         await pharmacistApi.sendQuote(order.id);
       }
       goBackOr(router, '/(counter)');
