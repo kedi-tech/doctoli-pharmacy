@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { pharmacistApi } from '@/api/client';
+import { MedicineProposals } from '@/components/medicine-proposals';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -15,7 +17,9 @@ import {
   searchCatalogue,
   type CatalogueItem,
 } from '@doctoli/domain/catalogue';
+import { userMessage } from '@/lib/errors';
 import { dispensingLabel } from '@/lib/labels';
+import { parseQuantity, type MedicineProposal } from '@doctoli/domain/medicine-proposal';
 import { formatGnf, gnf } from '@doctoli/domain/money';
 
 type Filter = 'tous' | 'libre' | 'rupture';
@@ -33,12 +37,25 @@ export default function CatalogueScreen() {
   const [items, setItems] = useState<CatalogueItem[]>([]);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('tous');
-  const [editing, setEditing] = useState<string | null>(null);
-  const [draftPrice, setDraftPrice] = useState('');
+  const [proposals, setProposals] = useState<MedicineProposal[]>([]);
+  const [editing, setEditing] = useState<{ id: string; field: 'price' | 'quantity' } | null>(null);
+  const [draft, setDraft] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    pharmacistApi.listCatalogue().then(setItems);
-  }, []);
+  // Re-read on every visit: preparing an order moves the quantities, and
+  // governance may have approved a medicine in the meantime.
+  useFocusEffect(
+    useCallback(() => {
+      Promise.all([pharmacistApi.listCatalogue(), pharmacistApi.listProposals()]).then(
+        ([catalogue, mine]) => {
+          setItems(catalogue);
+          setProposals(mine);
+          setError(null);
+        },
+        (cause) => setError(userMessage(cause)),
+      );
+    }, []),
+  );
 
   const visible = useMemo(() => {
     const found = searchCatalogue(items, query);
@@ -47,16 +64,32 @@ export default function CatalogueScreen() {
     return found;
   }, [items, query, filter]);
 
-  async function toggleStock(item: CatalogueItem) {
-    setItems(await pharmacistApi.setStock(item.id, !item.inStock));
+  async function save(change: Promise<CatalogueItem[]>) {
+    try {
+      setItems(await change);
+      setError(null);
+      setEditing(null);
+    } catch (cause) {
+      setError(userMessage(cause));
+    }
   }
 
-  async function commitPrice(item: CatalogueItem) {
-    const parsed = Number.parseInt(draftPrice.replace(/\D/g, ''), 10);
-    if (Number.isFinite(parsed) && parsed > 0) {
-      setItems(await pharmacistApi.setPrice(item.id, gnf(parsed)));
+  function edit(item: CatalogueItem, field: 'price' | 'quantity') {
+    const current = field === 'price' ? item.unitPrice || '' : (item.quantity ?? '');
+    setEditing({ id: item.id, field });
+    setDraft(String(current));
+    setError(null);
+  }
+
+  function commit(item: CatalogueItem) {
+    if (editing?.field === 'quantity') {
+      const quantity = parseQuantity(draft);
+      if (quantity === undefined) return setError('Indiquez un nombre entier, par exemple 24.');
+      return save(pharmacistApi.setQuantity(item.id, quantity));
     }
-    setEditing(null);
+    const price = Number.parseInt(draft.replace(/\D/g, ''), 10);
+    if (!(price > 0)) return setError('Indiquez un prix supérieur à 0.');
+    return save(pharmacistApi.setPrice(item.id, gnf(price)));
   }
 
   return (
@@ -72,6 +105,14 @@ export default function CatalogueScreen() {
             Les prix et les disponibilités que voient les patients autour de vous.
           </Text>
         </View>
+
+        <MedicineProposals proposals={proposals} onChange={setProposals} />
+
+        {error && !editing ? (
+          <Text variant="small" className="text-destructive">
+            {error}
+          </Text>
+        ) : null}
 
         <Input placeholder="Rechercher un médicament…" value={query} onChangeText={setQuery} />
 
@@ -107,43 +148,70 @@ export default function CatalogueScreen() {
 
               <Separator />
 
-              <View className="flex-row items-center justify-between gap-3">
-                {editing === item.id ? (
-                  <View className="flex-1 flex-row items-end gap-2">
-                    <View className="flex-1">
-                      <Input
-                        label="Prix (GNF)"
-                        keyboardType="number-pad"
-                        autoFocus
-                        value={draftPrice}
-                        onChangeText={setDraftPrice}
-                      />
-                    </View>
-                    <Button size="sm" label="OK" onPress={() => commitPrice(item)} />
+              {editing?.id === item.id ? (
+                <View className="flex-row items-end gap-2">
+                  <View className="flex-1">
+                    <Input
+                      label={editing.field === 'price' ? 'Prix (GNF)' : 'Quantité en rayon'}
+                      keyboardType="number-pad"
+                      autoFocus
+                      value={draft}
+                      onChangeText={setDraft}
+                      onSubmitEditing={() => commit(item)}
+                      error={error ?? undefined}
+                    />
                   </View>
-                ) : (
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={`Modifier le prix de ${item.label}`}
+                  <Button size="sm" label="OK" onPress={() => commit(item)} />
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    label="Annuler"
                     onPress={() => {
-                      setEditing(item.id);
-                      setDraftPrice(String(item.unitPrice));
-                    }}>
-                    {/* Monospaced, per the spec: a column of prices has to be
-                        comparable down the page, not just readable across. */}
-                    <Text variant="mono" className="text-headline-sm">
-                      {formatGnf(item.unitPrice)}
-                    </Text>
-                  </Pressable>
-                )}
+                      setEditing(null);
+                      setError(null);
+                    }}
+                  />
+                </View>
+              ) : (
+                <View className="flex-row items-center justify-between gap-3">
+                  <View className="gap-1">
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`Modifier le prix de ${item.label}`}
+                      onPress={() => edit(item, 'price')}>
+                      {/* Monospaced, per the spec: a column of prices has to be
+                          comparable down the page, not just readable across. */}
+                      {item.unitPrice > 0 ? (
+                        <Text variant="mono" className="text-headline-sm">
+                          {formatGnf(item.unitPrice)}
+                        </Text>
+                      ) : (
+                        <Text className="text-primary underline">Fixer un prix</Text>
+                      )}
+                    </Pressable>
+                    {/* A quantity belongs to a medicine this pharmacy sells, so the price comes first. */}
+                    {item.unitPrice > 0 ? (
+                      <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel={`Modifier la quantité de ${item.label}`}
+                        onPress={() => edit(item, 'quantity')}>
+                        <Text className="text-primary underline">
+                          {item.quantity === undefined ? 'Compter le stock' : `${item.quantity} en rayon`}
+                        </Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
 
-                <Button
-                  size="sm"
-                  variant={item.inStock ? 'outline' : 'destructive'}
-                  label={item.inStock ? 'En stock' : 'En rupture'}
-                  onPress={() => toggleStock(item)}
-                />
-              </View>
+                  {item.unitPrice > 0 ? (
+                    <Button
+                      size="sm"
+                      variant={item.inStock ? 'outline' : 'destructive'}
+                      label={item.inStock ? 'En stock' : 'En rupture'}
+                      onPress={() => save(pharmacistApi.setStock(item.id, !item.inStock))}
+                    />
+                  ) : null}
+                </View>
+              )}
             </Card>
           ))}
 

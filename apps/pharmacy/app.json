@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "pharmacy",
+    "name": "DÔCTÔLI Pharmacie",
     "slug": "pharmacy",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,13 +8,16 @@
     "scheme": "pharmacy",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/icon.png",
+      "bundleIdentifier": "com.doctoli.pharmacy",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#ffffff",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
@@ -26,6 +29,14 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "DÔCTÔLI Pharmacie utilise l'appareil photo pour scanner les codes de remise des commandes.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
       [
         "expo-splash-screen",
         {

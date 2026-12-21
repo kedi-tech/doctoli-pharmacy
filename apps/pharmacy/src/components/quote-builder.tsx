@@ -263,7 +263,11 @@ export function QuoteBuilder({
                     <Text variant="small">{item.label}</Text>
                     <View className="flex-row items-center justify-between">
                       <Text variant="muted">{formatGnf(item.unitPrice)}</Text>
-                      {!item.inStock ? <Badge variant="destructive" label="Rupture" /> : null}
+                      {!item.inStock ? (
+                        <Badge variant="destructive" label="Rupture" />
+                      ) : item.quantity !== undefined ? (
+                        <Text variant="muted">{item.quantity} en rayon</Text>
+                      ) : null}
                     </View>
                   </Card>
                 </Pressable>

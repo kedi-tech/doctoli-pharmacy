@@ -25,6 +25,7 @@ import {
 } from '@/api/mock/store';
 import { assertDirectOrderable, type CatalogueItem } from '@doctoli/domain/catalogue';
 import { AttestationStatus, OrderKind, type PharmacistOrderView, type PublicOrderId } from '@doctoli/domain/dto';
+import type { MedicineDraft, MedicineProposal } from '@doctoli/domain/medicine-proposal';
 import { gnf } from '@doctoli/domain/money';
 import { assertTransitionFor, OrderStatus } from '@doctoli/domain/order';
 import { isBlockedOnInsurer, type Quote, type QuoteLine } from '@doctoli/domain/quote';
@@ -49,6 +50,12 @@ export type CounterApi = PharmacistApi & {
   handOverRetrait(id: PublicOrderId, attempt: RetraitAttempt): Promise<RetraitResult>;
   /** This pharmacy's invoices to insurers, newest first. */
   listInvoices(): Promise<Invoice[]>;
+  /** Counts the shelf. Zero also takes the item off sale. */
+  setQuantity(id: CatalogueItem['id'], quantity: number): Promise<CatalogueItem[]>;
+  /** This pharmacy's proposals, newest first. */
+  listProposals(): Promise<MedicineProposal[]>;
+  /** Asks governance to add a medicine missing from the shared catalogue. */
+  proposeMedicine(draft: MedicineDraft): Promise<MedicineProposal[]>;
 };
 
 /** How long the simulated courier takes from the counter to the patient's door. */
@@ -62,6 +69,7 @@ const DELIVERY_FEE = gnf(15_000);
 
 let counterStatus: CounterStatus = CounterStatus.OUVERTE;
 let catalogue: CatalogueItem[] = [...CATALOGUE];
+let proposals: MedicineProposal[] = [];
 
 /** The courier codes this pharmacy will accept today. Mock stand-in for the
  *  dispatch service's rota. */
@@ -245,6 +253,20 @@ export const mockPharmacistApi: CounterApi = {
   async setStock(id, inStock) {
     catalogue = catalogue.map((item) => (item.id === id ? { ...item, inStock } : item));
     return catalogue;
+  },
+
+  async setQuantity(id, quantity) {
+    catalogue = catalogue.map((item) => (item.id === id ? { ...item, quantity, inStock: quantity > 0 } : item));
+    return catalogue;
+  },
+
+  async listProposals() {
+    return proposals;
+  },
+
+  async proposeMedicine(draft) {
+    proposals = [{ ...draft, id: `prop-${Date.now()}`, status: 'en_attente', createdAt: new Date() }, ...proposals];
+    return proposals;
   },
 
   async setPrice(id, unitPrice) {

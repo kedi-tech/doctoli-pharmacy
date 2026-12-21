@@ -17,6 +17,7 @@ import {
   type ClinicAttestation,
   type PharmacistOrderView,
 } from '@doctoli/domain/dto';
+import type { MedicineProposal } from '@doctoli/domain/medicine-proposal';
 import { bps, gnf } from '@doctoli/domain/money';
 import type { OrderStatus } from '@doctoli/domain/order';
 import type { FormularyEntry } from '@doctoli/domain/pre-authorisation';
@@ -66,6 +67,27 @@ export function toCatalogueItem(raw: unknown): CatalogueItem | null {
     dispensingClass: str(r.dispensingClass) === 'libre' ? DispensingClass.LIBRE : DispensingClass.LISTE_I,
     unitPrice: gnf(int(r.unitPrice)),
     inStock: r.inStock !== false,
+    quantity: num(r.quantity),
+  };
+}
+
+const PROPOSAL_STATUSES: ReadonlySet<string> = new Set(['en_attente', 'approuve', 'refuse']);
+
+export function toMedicineProposal(raw: unknown): MedicineProposal | null {
+  const r = obj(raw);
+  const id = r && str(r.id);
+  const status = r && str(r.status);
+  if (!r || !id || !status || !PROPOSAL_STATUSES.has(status)) return null;
+  return {
+    id,
+    name: str(r.name) ?? '',
+    form: str(r.form) ?? '',
+    prescriptionRequired: r.dispensingClass !== 'libre',
+    unitPrice: gnf(int(r.unitPrice)),
+    quantity: int(r.quantity),
+    status: status as MedicineProposal['status'],
+    reason: str(r.reason),
+    createdAt: toDate(r.createdAt) ?? new Date(),
   };
 }
 

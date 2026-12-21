@@ -17,7 +17,7 @@ import { isApiError } from '@doctoli/api-client';
 import type { CounterApi, RetraitResult } from '@/api/mock/pharmacist';
 
 import { http, intents } from './http';
-import { fromQuoteLines, toCatalogueItem, toInvoice, toPharmacistOrderView } from './mappers';
+import { fromQuoteLines, toCatalogueItem, toInvoice, toMedicineProposal, toPharmacistOrderView } from './mappers';
 
 /* ------------------------------------------------------------ change feed */
 
@@ -90,6 +90,11 @@ function listView(raw: unknown): PharmacistOrderView {
 async function catalogue(): Promise<CatalogueItem[]> {
   const rows = await http.get<unknown[]>('/pharmacy/catalogue');
   return rows.flatMap((r) => toCatalogueItem(r) ?? []);
+}
+
+async function proposals() {
+  const rows = await http.get<unknown[]>('/pharmacy/medicine-proposals');
+  return rows.flatMap((r) => toMedicineProposal(r) ?? []);
 }
 
 /* ------------------------------------------------------------------- api */
@@ -204,6 +209,21 @@ export const backendPharmacistApi: CounterApi = {
   async setPrice(id, unitPrice) {
     await http.put(`/pharmacy/catalogue/${encodeURIComponent(id)}/price`, { unitPrice });
     return catalogue();
+  },
+
+  async setQuantity(id, quantity) {
+    await http.put(`/pharmacy/catalogue/${encodeURIComponent(id)}/quantity`, { quantity });
+    return catalogue();
+  },
+
+  listProposals: proposals,
+
+  async proposeMedicine({ prescriptionRequired, ...draft }) {
+    await http.post('/pharmacy/medicine-proposals', {
+      ...draft,
+      dispensingClass: prescriptionRequired ? 'sur_ordonnance' : 'libre',
+    });
+    return proposals();
   },
 
   async setCounterStatus(status) {

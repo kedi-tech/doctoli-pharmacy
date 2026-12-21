@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { authApi } from '@/api/client';
@@ -26,6 +26,11 @@ export default function OtpScreen() {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
+
+  // No number or no challenge means no code was ever sent: start from the number.
+  useEffect(() => {
+    if (!challengeId || !phone) router.replace('/(auth)/phone');
+  }, [challengeId, phone, router]);
 
   async function submit() {
     if (code.length !== 6 || busy) return;

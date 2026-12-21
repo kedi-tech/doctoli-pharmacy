@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { fromQuoteLines, toCatalogueItem, toInvoice, toPharmacistOrderView } from './mappers';
+import { fromQuoteLines, toCatalogueItem, toInvoice, toMedicineProposal, toPharmacistOrderView } from './mappers';
 
 /** The order shape observed live for the patient (DOC-6193286), plus the counter's fields. */
 const ORDER = {
@@ -88,6 +88,18 @@ describe('the rest', () => {
     expect(
       toCatalogueItem({ catalogueItemId: 'med-sro', name: 'Sels de réhydratation orale', form: 'sachet', dispensingClass: 'libre', unitPrice: 3000, inStock: false }),
     ).toMatchObject({ id: 'med-sro', form: 'sachet', dispensingClass: 'libre', unitPrice: 3000, inStock: false });
+  });
+
+  it('tells an empty shelf from an uncounted one', () => {
+    const row = { catalogueItemId: 'med-sro', name: 'SRO', form: 'sachet', dispensingClass: 'libre', unitPrice: 3000, inStock: false };
+    expect(toCatalogueItem({ ...row, quantity: 0 })?.quantity).toBe(0);
+    expect(toCatalogueItem({ ...row, quantity: null })?.quantity).toBeUndefined();
+  });
+
+  it('reads a refused proposal with its reason', () => {
+    expect(
+      toMedicineProposal({ id: 'p1', name: 'Toux Sirop', form: 'sirop', dispensingClass: 'sur_ordonnance', unitPrice: 20000, quantity: 4, status: 'refuse', reason: 'Non autorisé', createdAt: '2026-12-18T09:00:00Z' }),
+    ).toMatchObject({ prescriptionRequired: true, quantity: 4, status: 'refuse', reason: 'Non autorisé' });
   });
 
   it('reads an invoice with its proof of delivery', () => {

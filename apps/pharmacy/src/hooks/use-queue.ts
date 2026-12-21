@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { pharmacistApi, subscribeToMockChanges } from '@/api/client';
+import { useSession } from '@/hooks/use-session';
 import { OrderKind, type PharmacistOrderView, type PublicOrderId } from '@doctoli/domain/dto';
 import { isTerminal, OrderStatus } from '@doctoli/domain/order';
 
@@ -11,24 +12,33 @@ import { isTerminal, OrderStatus } from '@doctoli/domain/order';
  * the order screen is reflected in the list behind it immediately. Against the
  * real API this becomes a socket subscription; the shape the screens see does
  * not change.
+ *
+ * The counter screens mount before the auth redirect runs, so nothing is read
+ * until someone is signed in. A failed read keeps the last list; the next tick
+ * tries again.
  */
 export function useQueue() {
+  const signedIn = useSession().session !== null;
   const [orders, setOrders] = useState<PharmacistOrderView[]>([]);
   const [loading, setLoading] = useState(true);
 
   const reload = useCallback(() => {
-    return pharmacistApi.listQueue().then((next) => {
-      setOrders(next);
-      setLoading(false);
-    });
+    return pharmacistApi.listQueue().then(
+      (next) => {
+        setOrders(next);
+        setLoading(false);
+      },
+      () => undefined,
+    );
   }, []);
 
   useEffect(() => {
+    if (!signedIn) return;
     reload();
     return subscribeToMockChanges(() => {
       reload();
     });
-  }, [reload]);
+  }, [reload, signedIn]);
 
   return { orders, loading, reload };
 }
